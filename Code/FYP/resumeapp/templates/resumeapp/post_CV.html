@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Post CV
+{% endblock %}
+
+{% block content %}
+<h1>Post CV</h1>
+<form id="cv-upload-form" method="post" enctype="multipart/form-data" action="/resumeapp/">
+    {% csrf_token %}
+    <div class="upload-section">
+        <label for="cv-file">Upload Your CV:</label>
+        <input type="file" id="cv-file" name="cv-file" class="upload-box" required>
+    </div>
+    <div class="upload-section">
+        <label for="job-spec-file">Upload Job Specification:</label>
+        <input type="file" id="job-spec-file" name="job-spec-file" class="upload-box" required>
+    </div>
+    <button type="submit" class="upload-button" id="upload-button">Compare Files</button>
+</form>
+
+<div id="loading-indicator" style="display: none;">
+    Loading, please wait...
+</div>
+
+<div id="highlighted-cv" class="highlighted-section"></div>
+<div id="explanations" class="explanations-section"></div>
+
+
+<div id="comparison-results" style="display: none;">
+    <h3>Comparison Results:</h3>
+    <p id="result-text"></p>
+</div>
+
+<p id="error-message" style="color: red; display: none;"></p>
+{% endblock %}
