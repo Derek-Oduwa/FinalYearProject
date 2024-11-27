@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Comparison Results
+{% endblock %}
+
+{% block content %}
+<h1>Comparison Results</h1>
+
+<div class="comparison-container">
+    <div class="file-section">
+        <h2>Your CV:</h2>
+        <pre>{{ cv_content }}</pre>
+    </div>
+
+    <div class="file-section">
+        <h2>Job Specification:</h2>
+        <pre>{{ job_spec_content }}</pre>
+    </div>
+</div>
+
+<a href="{% url 'resumeapp:post_CV' %}" class="btn btn-primary">Back to Upload Page</a>
+{% endblock %}

@@ -1,3 +1,13 @@
+:root {
+    --primary-color: #44B78B;
+    --secondary-color: #121212;
+    --text-color: whitesmoke;
+    --link-color: #81dbb8;
+    --link-hover-color: #60c8a0;
+    --error-color: #F00;
+    --box-background: #222;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,8 +16,8 @@
 
 body {
     min-height: 100vh;
-    background-color: #121212;
-    color: whitesmoke;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
     font-family: 'Arial', sans-serif;
     font-size: 1.5rem;
     line-height: 1.6;
@@ -17,7 +27,7 @@ body {
 
 nav {
     padding: 1rem 2rem;
-    background-color: #44B78B;
+    background-color: var(--primary-color);
     color: white;
     font-size: 1.8rem;
     display: flex;
@@ -66,12 +76,12 @@ p {
 
 a {
     text-decoration: none;
-    color: #81dbb8;
+    color: var(--link-color);
     transition: color 0.3s, opacity 0.3s;
 }
 
 a:hover {
-    color: #60c8a0;
+    color: var(--link-hover-color);
     opacity: 0.85;
 }
 .banner {
@@ -191,4 +201,47 @@ label {
     padding: 20px;
     border-radius: 5px;
     display: none;  /* Hide by default; display after receiving results */
+}
+
+/* Comparison Container */
+.comparison-container {
+    display: flex; /* Use flexbox to arrange items side by side */
+    justify-content: space-between; /* Add space between the two sections */
+    gap: 1rem; /* Adjust spacing between the sections */
+    margin-top: 2rem;
+}
+
+/* File Sections */
+.file-section {
+    flex: 1; /* Allow sections to grow/shrink equally */
+    padding: 1rem;
+    background-color: #fff; /* White background for contrast */
+    border: 1px solid #ddd; /* Light border for distinction */
+    border-radius: 5px; /* Rounded corners for a modern look */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    overflow: auto; /* Allow scrolling for long content */
+}
+
+/* File Section Headings */
+.file-section h2 {
+    font-size: 1.5rem; /* Increase font size */
+    font-weight: bold; /* Make the text bold */
+    color: #333; /* Use a darker color for better contrast */
+    text-transform: uppercase; /* Make the text uppercase for emphasis */
+    margin-bottom: 1rem; /* Add spacing below the heading */
+}
+
+
+/* Ensure Text is Visible */
+pre {
+    color: #333; /* Dark text color */
+    font-family: monospace; /* Fixed-width font for preformatted text */
+    font-size: 14px; /* Adjust font size for readability */
+    white-space: pre-wrap; /* Wrap long lines */
+}
+
+@media (max-width: 768px) {
+    .comparison-container {
+        flex-direction: column; /* Stack sections vertically */
+    }
 }

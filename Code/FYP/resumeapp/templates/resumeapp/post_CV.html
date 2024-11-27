@@ -5,8 +5,8 @@
 {% endblock %}
 
 {% block content %}
-<h1>Post CV</h1>
-<form id="cv-upload-form" method="post" enctype="multipart/form-data" action="/resumeapp/">
+<h1>Post CV and Compare with Job Spec</h1>
+<form id="cv-upload-form" method="post" enctype="multipart/form-data" action="{% url 'resumeapp:post_CV' %}">
     {% csrf_token %}
     <div class="upload-section">
         <label for="cv-file">Upload Your CV:</label>
@@ -26,11 +26,11 @@
 <div id="highlighted-cv" class="highlighted-section"></div>
 <div id="explanations" class="explanations-section"></div>
 
-
 <div id="comparison-results" style="display: none;">
     <h3>Comparison Results:</h3>
     <p id="result-text"></p>
 </div>
 
 <p id="error-message" style="color: red; display: none;"></p>
+
 {% endblock %}

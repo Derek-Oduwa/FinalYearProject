@@ -1,46 +1,59 @@
 <!DOCTYPE html>
-{% load static %}
 <html lang="en">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
     <title>
         {% block title %}
         Resume Analyser App
         {% endblock %}
     </title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+   <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <script src="{% static 'js/main.js' %}" defer></script>
-    
 </head>
 <body>
-    <button id="menu-button" class="menu-button">☰</button>
-    <div id="nav-menu" class="nav-menu">
-        <nav>
-            <a href="/">
-                <span role="img" aria-label="Home" title="Home">🏠</span>
-            </a> |  
-            <a href="/about">
-                <span role="img" aria-label="About" title="About">😀</span>
-            </a> | 
-            <a href= "{% url 'post_CV' %}">
-                <span role="img" aria-label="Posts" title="Posts">📰</span>
-            </a> | 
-            <a href="{% url 'register' %}">
-                <span role="img" aria-label="User Registration" title="User Registration">🚀</span>
-            </a> | 
-            <a href="{% url 'login' %}">
-                <span role="img" aria-label="User Login" title="User Login">🔏</span>
-            </a> | 
-            <form class="logout" action="{% url 'logout' %}" method="post"> 
-                {% csrf_token %}
-                <button class="logout-button" aria-label="User Logout" title="User Logout">👋</button>
-            </form>
-        </nav>
-    </div>
+ 
+    <nav>
+        <a href="/">
+            <span role="img" aria-label="Home" title="Home">🏠</span>
+        </a> |  
+        <a href="/about">
+            <span role="img" aria-label="About" title="About">😀</span>
+        </a> | 
+        <a href= "{% url 'resumeapp:post_CV' %}">
+            <span role="img" aria-label="Posts CV" title="Posts CV">📰</span>
+        </a> |
+        <a href= "{% url 'resumeapp:compare_results' %}">
+            <span role="img" aria-label="Compare Results" title="Compare Results">📊</span>
+        </a> | 
+        <a href="{% url 'resumeapp:register' %}">
+            <span role="img" aria-label="User Registration" title="User Registration">🚀</span>
+        </a> | 
+        <a href="{% url 'resumeapp:login' %}">
+            <span role="img" aria-label="User Login" title="User Login">🔏</span>
+        </a> | 
+        <form class="logout" action="{% url 'resumeapp:logout' %}" method="post"> 
+            {% csrf_token %}
+            <button class="logout-button" aria-label="User Logout" title="User Logout">👋</button>
+        </form>
+    </nav>
     <main>
         {% block content %}
         {% endblock %}
     </main>
+    <footer  class="text-center mt-4">
+        <p>&copy; 2024 Resume Analyser App. All rights reserved.</p>
+    </footer>
+    <!-- Vendor JS Files 
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'vendor/aos/aos.js' %}"></script>
+    <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+    <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+-->
+    <!-- Main JS -->
+    <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
