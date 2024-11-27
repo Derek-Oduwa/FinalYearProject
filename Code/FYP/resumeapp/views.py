@@ -11,7 +11,7 @@ from django.http import JsonResponse, HttpResponse
 # Initialize OpenAI API key securely
 #client = OpenAI(
 #    api_key = os.getenv("OPENAI_API_KEY"),
-#)
+#)##
 
 pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
