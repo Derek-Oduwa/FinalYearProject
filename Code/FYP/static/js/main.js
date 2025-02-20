@@ -15,6 +15,9 @@ function uploadFiles(form) {
     const comparisonResultDiv = document.getElementById("comparison-results");
     const errorMessage = document.getElementById("error-message");
 
+    // Retrieve the CSRF token
+    const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
     // Show the loading indicator
     loadingIndicator.style.display = "block";
 
@@ -27,6 +30,9 @@ function uploadFiles(form) {
     // Set up the request (POST request to the form action URL)
     xhr.open("POST", form.action, true);
 
+    // Set the CSRF token in the request headers
+    xhr.setRequestHeader("X-CSRFToken", csrfToken);
+
     // Set up an event listener for when the request is complete
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4) {
@@ -35,7 +41,10 @@ function uploadFiles(form) {
             if (xhr.status === 200) {
                 try {
                     const response = JSON.parse(xhr.responseText);
-                    if (response.comparison_result) {
+                    if (response.redirect_url) {
+                        // Redirect to the compare results page
+                        window.location.href = response.redirect_url;
+                    } else if (response.comparison_result) {
                         comparisonResultDiv.innerHTML = `<p>${response.comparison_result}</p>`;
                         comparisonResultDiv.style.display = "block";
                     } else if (response.error) {
@@ -60,4 +69,3 @@ function uploadFiles(form) {
     // Send the FormData (which contains the files and other form fields)
     xhr.send(formData);
 }
-

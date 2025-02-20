@@ -26,6 +26,4 @@ urlpatterns = [
     path('', views.homepage, name='home'),
     path('about/',views.about, name='about'),
     path ('resumeapp/', include('resumeapp.urls', namespace='resumeapp')),    
-]
-
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

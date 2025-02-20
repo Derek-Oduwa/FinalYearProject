@@ -1,3 +1,4 @@
+<!-- resumeapp/templates/resumeapp/compare_results.html -->
 {% extends "layout.html" %}
 
 {% block title %}
@@ -5,19 +6,60 @@
 {% endblock %}
 
 {% block content %}
-<h1>Comparison Results</h1>
+<h1 class="text-center">Comparison Results</h1>
 
 <div class="comparison-container">
-    <div class="file-section">
-        <h2>Your CV:</h2>
-        <pre>{{ cv_content }}</pre>
+    <!-- CV Content -->
+    <div class="file-section border p-3 mb-3">
+        <h2>Your CV</h2>
+        <pre class="bg-light p-3 border rounded">{{ cv_highlighted|safe }}</pre>
     </div>
 
-    <div class="file-section">
-        <h2>Job Specification:</h2>
-        <pre>{{ job_spec_content }}</pre>
+    <!-- Job Specification Content -->
+    <div class="file-section border p-3 mb-3">
+        <h2>Job Specification</h2>
+        <pre class="bg-light p-3 border rounded">{{ job_spec_highlighted|safe }}</pre>
+    </div>
+
+    <!-- Match Scores -->
+    <div class="analysis-section border p-3 mb-3">
+        <h3>Match Scores</h3>
+        <p><strong>Keyword Match Percentage:</strong> {{ keyword_match_percentage }}%</p>
+        <p><strong>Semantic Similarity Score:</strong> {{ semantic_similarity }}%</p>
+    </div>
+
+    <!-- Matching Skills -->
+    <div class="analysis-section border p-3 mb-3">
+        <h3>Matching Skills</h3>
+        {% if matching_skills %}
+            <ul class="list-group">
+                {% for skill in matching_skills %}
+                    <li class="list-group-item">{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-warning">No matching skills were found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Missing Skills -->
+    <div class="analysis-section border p-3 mb-3">
+        <h3>Missing Skills</h3>
+        {% if missing_skills %}
+            <ul class="list-group">
+                {% for skill in missing_skills %}
+                    <li class="list-group-item text-danger">{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-success">Your CV contains all the required skills!</p>
+        {% endif %}
+    </div>
+
+
+    <!-- Back to Upload Page -->
+    <div class="text-center mt-3">
+        <a href="{% url 'resumeapp:post_CV' %}" class="btn btn-primary">Back to Upload Page</a>
     </div>
 </div>
-
-<a href="{% url 'resumeapp:post_CV' %}" class="btn btn-primary">Back to Upload Page</a>
 {% endblock %}

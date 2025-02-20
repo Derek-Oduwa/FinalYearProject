@@ -1223,6 +1223,7 @@
 											"model": {
 												"$ref": "AAAAAAGTZA/wCdL58Ro="
 											},
+											"visible": false,
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 241,
@@ -1257,7 +1258,7 @@
 									"left": 236,
 									"top": 305,
 									"width": 205,
-									"height": 38
+									"height": 23
 								},
 								{
 									"_type": "UMLOperationCompartmentView",
@@ -2612,6 +2613,7 @@
 								"$ref": "AAAAAAGTZAPCXtF0WGA="
 							},
 							"name": "Bootstrap",
+							"type": "",
 							"aggregation": "composite"
 						},
 						{
@@ -2621,6 +2623,7 @@
 								"$ref": "AAAAAAGTZAPCXtF0WGA="
 							},
 							"name": "React.js",
+							"type": "",
 							"aggregation": "composite"
 						},
 						{
@@ -2704,7 +2707,8 @@
 							"_parent": {
 								"$ref": "AAAAAAGTZASoJ9GxJk4="
 							},
-							"name": "Django"
+							"name": "Django",
+							"type": ""
 						}
 					]
 				},
@@ -2722,7 +2726,8 @@
 							"_parent": {
 								"$ref": "AAAAAAGTZATdB9HbikY="
 							},
-							"name": "Spacy"
+							"name": "Spacy",
+							"type": ""
 						},
 						{
 							"_type": "UMLAttribute",
@@ -2730,7 +2735,8 @@
 							"_parent": {
 								"$ref": "AAAAAAGTZATdB9HbikY="
 							},
-							"name": "ChatGPT"
+							"name": "ChatGPT",
+							"type": ""
 						}
 					]
 				},
@@ -2748,7 +2754,8 @@
 							"_parent": {
 								"$ref": "AAAAAAGTZAgEAtIQf+s="
 							},
-							"name": "MongoDB"
+							"name": "MongoDB",
+							"type": ""
 						}
 					]
 				}
