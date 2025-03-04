@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}Edit CV{% endblock %}
+
+{% block content %}
+<!-- Load Quill -->
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+
+
+
+<div class="container">
+    <h1 class="page-title">Edit Your CV</h1>
+    <h3>Uploaded on: {{ uploaded_date|date:"F j, Y - H:i:s A" }}</h3>
+
+    <div class="cv-edit-container">
+        <!-- CV Editor -->
+        <div class="editor-container">
+            <h2>Your CV</h2>
+            <div id="editor"></div>
+
+            <!-- Save Edited CV Form -->
+            <form id="cvForm" method="POST" action="{% url 'resumeapp:save_edited_cv' resume.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="edited_cv" id="edited_cv">
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <!-- AI Feedback (Analysis Results) -->
+        <div class="ai-suggestions">
+            <h2>Analysis Results</h2>
+            <div class="analysis-content">
+                {% if ai_feedback and ai_feedback.strip %}
+                    {{ ai_feedback|safe }}
+                {% else %}
+                    <p style="color: red;">No AI feedback available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Initialize Quill -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var quill = new Quill('#editor', {
+            theme: 'snow',
+            placeholder: "Edit your CV here...",
+        });
+
+        // Load extracted content into Quill editor
+        quill.root.innerHTML = `{{ cv_content|escapejs|safe }}`;
+
+        // Save edited content before form submission
+        document.getElementById("cvForm").onsubmit = function() {
+            document.getElementById("edited_cv").value = quill.root.innerHTML;
+        };
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>My Dashboard</h1>
+
+<h2>My CVs</h2>
+<div class="card-container">
+    {% for cv in user_cvs %}
+    <div class="card">
+        <h3>Uploaded on {{ cv.upload_date|date:"F j, Y - H:i:s A" }}</h3>
+        <p>File name: {{ cv.file.name }}</p>
+        
+        <a href="{{ cv.file.url }}" download class="btn btn-primary">Download CV</a>
+        
+        {% if cv.id %}
+            <a href="{% url 'resumeapp:edit_cv' cv.id %}" class="btn btn-primary">Edit CV</a>
+        {% else %}
+            <p class="text-danger">CV ID missing. Cannot edit.</p>
+        {% endif %}
+    </div>
+{% endfor %}
+</div>
+
+{% if user_cvs.has_other_pages %}
+    <div class="pagination">
+        {% if user_cvs.has_previous %}
+            <a href="?page={{ user_cvs.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span>Page {{ user_cvs.number }} of {{ user_cvs.paginator.num_pages }}</span>
+        {% if user_cvs.has_next %}
+            <a href="?page={{ user_cvs.next_page_number }}">Next</a>
+        {% endif %}
+    </div>
+{% endif %}
+
+<h2>My Saved Analysis Results</h2>
+<div class="card-container">
+    {% for result in user_results %}
+        <div class="card">
+            <h3>Analysis from {{ result.created_at|date:"F j, Y" }}</h3>
+            <p>Keyword Match: {{ result.keyword_match_percentage }}%</p>
+            <p>Semantic Similarity: {{ result.semantic_similarity }}%</p>
+            <p>AI Feedback: {{ result.ai_feedback|truncatewords:20 }}</p>
+            <a href="{% url 'resumeapp:analysis_results' result.id %}">View Full Details</a> <!-- link to a detail page -->
+        </div>
+    {% empty %}
+        <p>You have not saved any analysis results yet.</p>
+    {% endfor %}
+</div>
+
+{% if user_results.has_other_pages %}
+    <div class="pagination">
+        {% if user_results.has_previous %}
+            <a href="?page={{ user_results.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span>Page {{ user_results.number }} of {{ user_results.paginator.num_pages }}</span>
+        {% if user_results.has_next %}
+            <a href="?page={{ user_results.next_page_number }}">Next</a>
+        {% endif %}
+    </div>
+{% endif %}
+
+{% endblock %}

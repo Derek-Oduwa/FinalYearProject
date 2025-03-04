@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}Analysis Details{% endblock %}
+
+{% block content %}
+<h1>Analysis Details</h1>
+
+<p><strong>Date:</strong> {{ analysis.created_at|date:"F j, Y" }}</p>
+<p><strong>Keyword Match:</strong> {{ analysis.keyword_match_percentage }}%</p>
+<p><strong>Semantic Similarity:</strong> {{ analysis.semantic_similarity }}%</p>
+<p><strong>AI Feedback:</strong></p>
+<p>{{ analysis.ai_feedback|linebreaks }}</p>
+
+<h2>Highlighted CV Content</h2>
+<p>{{ analysis.cv_highlighted|safe }}</p>
+
+<h2>Highlighted Job Spec Content</h2>
+<p>{{ analysis.job_spec_highlighted|safe }}</p>
+
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+{% endblock %}

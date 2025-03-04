@@ -1,4 +1,3 @@
-<!-- resumeapp/templates/resumeapp/compare_results.html -->
 {% extends "layout.html" %}
 
 {% block title %}
@@ -9,53 +8,38 @@
 <h1 class="text-center">Comparison Results</h1>
 
 <div class="comparison-container">
-    <!-- CV Content -->
+    <!-- Highlighted Texts Section -->
     <div class="file-section border p-3 mb-3">
         <h2>Your CV</h2>
-        <pre class="bg-light p-3 border rounded">{{ cv_highlighted|safe }}</pre>
+        <pre class="bg-light p-3 border rounded">
+            {{ cv_highlighted|safe }}</pre>
     </div>
-
-    <!-- Job Specification Content -->
+    
     <div class="file-section border p-3 mb-3">
-        <h2>Job Specification</h2>
-        <pre class="bg-light p-3 border rounded">{{ job_spec_highlighted|safe }}</pre>
+        <h2>Your Job Specification</h2>
+        <pre class="bg-light p-3 border rounded">
+            {{ job_spec_highlighted|safe }}</pre>
     </div>
-
-    <!-- Match Scores -->
+    
+    <!-- Gemini Feedback Sections -->
     <div class="analysis-section border p-3 mb-3">
-        <h3>Match Scores</h3>
-        <p><strong>Keyword Match Percentage:</strong> {{ keyword_match_percentage }}%</p>
-        <p><strong>Semantic Similarity Score:</strong> {{ semantic_similarity }}%</p>
+        <h3>Matching Skills & Experiences</h3>
+        <div>{{ matching_section|safe }}</div>
     </div>
-
-    <!-- Matching Skills -->
     <div class="analysis-section border p-3 mb-3">
-        <h3>Matching Skills</h3>
-        {% if matching_skills %}
-            <ul class="list-group">
-                {% for skill in matching_skills %}
-                    <li class="list-group-item">{{ skill }}</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p class="text-warning">No matching skills were found.</p>
-        {% endif %}
+        <h3>Areas for Improvement & Suggestion</h3>
+        <div>{{ improvement_section|safe }}</div>
     </div>
+    
 
-    <!-- Missing Skills -->
-    <div class="analysis-section border p-3 mb-3">
-        <h3>Missing Skills</h3>
-        {% if missing_skills %}
-            <ul class="list-group">
-                {% for skill in missing_skills %}
-                    <li class="list-group-item text-danger">{{ skill }}</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p class="text-success">Your CV contains all the required skills!</p>
-        {% endif %}
-    </div>
-
+    <!-- Save Results Form -->
+    <form method="post" action="{% url 'resumeapp:save_analysis_result' %}">
+        {% csrf_token %}
+        <input type="hidden" name="cv_content" value="{{ cv_content }}">
+        <input type="hidden" name="job_spec_content" value="{{ job_spec_content }}">
+        <!-- Additional hidden fields if needed -->
+        <button type="submit" class="btn btn-success">Save Results</button>
+    </form>
 
     <!-- Back to Upload Page -->
     <div class="text-center mt-3">

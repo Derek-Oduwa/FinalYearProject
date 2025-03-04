@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">My Profile</h1>
+
+    <!-- User Info -->
+    <div class="profile-container">
+        <div class="user-info">
+            <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+            <p>Email: {{ user.email }}</p>
+            <a href="{% url 'resumeapp:logout' %}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+
+    <!-- Resume History -->
+    <h2>Uploaded Resumes</h2>
+    <div class="resume-list">
+        {% for resume in resumes %}
+            <div class="resume-item">
+                <p><strong>Uploaded on:</strong> {{ resume.upload_date|date:"F j, Y - H:i A" }}</p>
+                <p><strong>File:</strong> {{ resume.file.name }}</p>
+                <a href="{% url 'resumeapp:edit_cv' resume.id %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'resumeapp:compare_results' %}" class="btn btn-secondary">View Results</a>
+            </div>
+        {% empty %}
+            <p>No resumes uploaded yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
