@@ -1,0 +1,24 @@
+# Python
+*.pyc
+__pycache__/
+
+# Environment
+.venv/
+.env
+*.log
+
+# Uploads
+/uploads/
+Code/FYP/uploads/
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+
+# Misc
+*.drawio
+*.docx
+*.xlsx
+*.pptx
