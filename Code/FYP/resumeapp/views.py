@@ -577,3 +577,50 @@ def analysis_results_view(request, result_id):
         'result': result,
         'formatted_feedback': formatted_feedback
     })
+
+@login_required
+def generate_cover_letter(request):
+    if request.method == 'POST':
+        cv_content = request.POST.get('cv_content', '')
+        job_description = request.POST.get('job_description', '')
+        company_name = request.POST.get('company_name', '')
+        position_title = request.POST.get('position_title', '')
+        
+        # Create prompt for Gemini
+        prompt = f"""
+        Write a professional cover letter based on the following information:
+        
+        Position: {position_title}
+        Company: {company_name}
+        
+        Candidate's CV Summary: {cv_content[:2000]}
+        
+        Job Description: {job_description}
+        
+        Requirements:
+        - 3-4 paragraphs
+        - Professional but personable tone
+        - Highlight relevant experience from the CV that matches the job requirements
+        - Show genuine enthusiasm for the role and company
+        - Include specific examples where possible
+        - No generic phrases like "I am writing to express my interest"
+        - Start with a strong opening that demonstrates knowledge of the company/role
+        """
+        
+        try:
+            response = client.models.generate_content(
+                model="gemini-2.0-flash",
+                contents=prompt
+            )
+            cover_letter = response.text
+        except Exception as e:
+            cover_letter = f"Error generating cover letter: {str(e)}"
+        
+        return render(request, 'resumeapp/cover_letter_result.html', {
+            'cover_letter': cover_letter,
+            'company_name': company_name,
+            'position_title': position_title
+        })
+    
+    # GET request - show the form
+    return render(request, 'resumeapp/cover_letter_form.html')

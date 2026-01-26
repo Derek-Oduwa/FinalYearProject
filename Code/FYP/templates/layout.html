@@ -1,63 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     {% load static %}
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Resume Analyser App - Analyse and compare resumes effortlessly!">
-    <meta name="keywords" content="">
-    <title>
-        {% block title %}
-        Resume Analyser App
-        {% endblock %}
-    </title>
-    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
-   <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <script src="{% static 'js/main.js' %}" defer></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    {% block title %}
+        Resume Analyser
+    {% endblock %}
+    <meta name="description" content="AI-powered resume analysis and improvement tool">
+    <meta name="keywords" content="resume, CV, analysis, AI, cover letter">
+
+    <!-- Favicons -->
+    <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+    <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
 </head>
-<body>
- 
-    <nav>
-        <a href="/">
-            <span role="img" aria-label="Home" title="Home">🏠</span>
-        </a> |  
-        <a href="/about">
-            <span role="img" aria-label="About" title="About">😀</span>
-        </a> | 
-        <a href= "{% url 'resumeapp:dashboard' %}">
-            <span role="img" aria-label="Dashboard" title="Dashboard">📈</span>
-        </a> |
-        <a href= "{% url 'resumeapp:post_CV' %}">
-            <span role="img" aria-label="Posts CV" title="Posts CV">📰</span>
-        </a> |
-        <a href= "{% url 'resumeapp:compare_results' %}">
-            <span role="img" aria-label="Compare Results" title="Compare Results">📊</span>
-        </a> | 
-        <a href="{% url 'resumeapp:register' %}">
-            <span role="img" aria-label="User Registration" title="User Registration">🚀</span>
-        </a> | 
-        <a href="{% url 'resumeapp:login' %}">
-            <span role="img" aria-label="User Login" title="User Login">🔏</span>
-        </a> | 
-        <form class="logout" action="{% url 'resumeapp:logout' %}" method="post"> 
-            {% csrf_token %}
-            <button class="logout-button" aria-label="User Logout" title="User Logout">👋</button>
-        </form>
-    </nav>
-    <main>
+
+<body class="starter-page-page">
+
+    <header id="header" class="header fixed-top">
+        <div class="topbar d-flex align-items-center">
+            <div class="container d-flex justify-content-center justify-content-md-between">
+                <div class="contact-info d-flex align-items-center">
+                    <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contact@example.com">C21371446@mytudublin.com</a></i>
+                    <i class="bi bi-phone d-flex align-items-center ms-4"><span>+353 XX XXX XXXX</span></i>
+                </div>
+                <div class="social-links d-none d-md-flex align-items-center">
+                    <a href="https://www.linkedin.com/in/derek-oduwa-159700263" class="linkedin" target="_blank"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="branding d-flex align-items-center">
+            <div class="container position-relative d-flex align-items-center justify-content-between">
+                <a href="/" class="logo d-flex align-items-center">
+                    <img src="{% static 'assets/img/logo.png' %}" alt="Logo">
+                    <h1 class="sitename">Resume Analyser</h1>
+                    <span>.</span>
+                </a>
+
+                <nav id="navmenu" class="navmenu">
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="{% url 'resumeapp:dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'resumeapp:post_CV' %}">Upload CV</a></li>
+                        <li><a href="{% url 'resumeapp:cover_letter' %}" class="btn btn-success btn-sm">📝 Cover Letter</a></li>
+                        <li class="dropdown"><a href="#"><span>Info</span><i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                            <ul>
+                                <li><a href="/about">About</a></li>
+                                <li><a href="/contact">Contact</a></li>
+                                <li><a href="{% url 'resumeapp:mybackground' %}">My Background</a></li>
+                            </ul>
+                        </li>
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'resumeapp:settings' %}">Settings</a></li>
+                            <li>
+                                <form action="{% url 'resumeapp:logout' %}" method="post" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-link" style="text-decoration: none;">Logout</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li><a href="{% url 'resumeapp:register' %}">Register</a></li>
+                            <li><a href="{% url 'resumeapp:login' %}">Login</a></li>
+                        {% endif %}
+                    </ul>
+                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
         {% block content %}
         {% endblock %}
     </main>
-    <footer  class="text-center mt-4">
-        <p>&copy; 2024 Resume Analyser App. All rights reserved.</p>
+
+    <footer id="footer" class="footer accent-background">
+        <div class="container footer-top">
+            <div class="row gy-4">
+                <div class="col-lg-5 col-md-12 footer-about">
+                    <a href="/" class="logo d-flex align-items-center">
+                        <span class="sitename">Resume Analyser</span>
+                    </a>
+                    <p>An app that helps job seekers improve their resumes using AI technology</p>
+                    <div class="social-links d-flex mt-4">
+                        <a href="https://www.linkedin.com/in/derek-oduwa-159700263"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-6 footer-links">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+                    <h4>Contact Us</h4>
+                    <p>Dublin, Ireland</p>
+                    <p><strong>Email:</strong> <span>C21371446@mytudublin.com</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container copyright text-center mt-4">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">Resume Analyser</strong> <span>All Rights Reserved</span></p>
+        </div>
     </footer>
-    <!-- Vendor JS Files 
-    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-    <script src="{% static 'vendor/aos/aos.js' %}"></script>
-    <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
-    <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
--->
-    <!-- Main JS -->
-    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+    <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+    <script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+
+    <!-- Main JS File -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
 </body>
+
 </html>

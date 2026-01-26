@@ -10,7 +10,7 @@ from reportlab.pdfgen import canvas
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from .models import AnalysisResult
-import google.generativeai as genai
+from google import genai
 from docx import Document
 from xhtml2pdf import pisa
 from bs4 import BeautifulSoup, NavigableString
@@ -27,8 +27,7 @@ logger = logging.getLogger(__name__)
 API_KEY = os.getenv("API_KEY")
 if not API_KEY:
     raise ValueError("API_KEY not found in environment variables.")
-genai.configure(api_key=API_KEY)
-model = genai.GenerativeModel('gemini-pro')  # Or 'gemini-1.5-pro'
+client = genai.Client(api_key=API_KEY)
 
 
 # Set path for Tesseract OCR

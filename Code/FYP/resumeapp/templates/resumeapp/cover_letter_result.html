@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Your Cover Letter</h2>
+    <p class="text-muted">For {{ position_title }} at {{ company_name }}</p>
+    
+    <div class="card mt-4">
+        <div class="card-body">
+            <div style="white-space: pre-wrap; font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.6;">
+                {{ cover_letter }}
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <button onclick="copyToClipboard()" class="btn btn-success">Copy to Clipboard</button>
+        <a href="{% url 'resumeapp:cover_letter' %}" class="btn btn-primary">Generate Another</a>
+        <a href="{% url 'resumeapp:dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+function copyToClipboard() {
+    const text = document.querySelector('.card-body div').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Cover letter copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}

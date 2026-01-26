@@ -24,4 +24,5 @@ urlpatterns = [
     path('edit-cv/save/<str:cv_id>/', views.save_edited_cv, name='save_edited_cv'),
     path('save-analysis-result/', views.save_analysis_result, name='save_analysis_result'),
     path('download-edited-cv/<str:cv_id>/<str:file_format>/', views.download_edited_cv_view, name="download_edited_cv"),
+    path('cover-letter/', views.generate_cover_letter, name='cover_letter'),
 ]
