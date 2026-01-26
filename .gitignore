@@ -1,0 +1,10 @@
+venv/
+.venv/
+*.pyc
+__pycache__/
+db.sqlite3
+*.log
+uploads/
+.DS_Store
+.env
+venv_spacy/

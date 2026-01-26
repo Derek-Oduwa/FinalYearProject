@@ -1,0 +1,455 @@
+:root {
+    --primary-color: #44B78B;
+    --secondary-color: #121212;
+    --text-color: whitesmoke;
+    --link-color: #81dbb8;
+    --link-hover-color: #60c8a0;
+    --error-color: #F00;
+    --box-background: #222;
+    --background-light: #f8f9fa;
+    --border-color: #ddd;
+    --font-large: 1.6rem;
+    --font-medium: 1.4rem;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    min-height: 100vh;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    font-family: 'Arial', sans-serif;
+    font-size: var(--font-medium);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+nav {
+    padding: 1rem 2rem;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Navigation Menu */
+.nav-menu {
+    display: none;
+    background-color: #333;
+    padding: 15px;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 200px;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+.nav-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-menu li {
+    margin: 10px 0;
+}
+
+.nav-menu a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.nav-menu a:hover {
+    background-color: var(--link-hover-color);
+}
+
+/* Show active nav menu */
+.nav-menu.active {
+    display: block;
+}
+
+.navbar-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem; /* Reduce the space between icons */
+}
+
+.navbar-icons i {
+    font-size: 24px;
+    color: white;
+}
+
+
+/* Main Content */
+main {
+    flex-grow: 1;
+    display: grid;
+    place-content: center;
+    padding: 2rem;
+}
+
+/* Headings and Paragraphs */
+h1, p {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: var(--link-color);
+    transition: color 0.3s, opacity 0.3s;
+}
+a:hover {
+    color: var(--link-hover-color);
+    opacity: 0.85;
+}
+
+/* Form Styling */
+.form-with-validation {
+    font-size: 1.2rem;
+    padding: 2rem;
+    background: var(--box-background);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.form-with-validation div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.form-with-validation input {
+    padding: 0.5rem;
+    max-width: 100%;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+/* Submit Button */
+.form-submit, .upload-button {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.form-submit:hover, .upload-button:hover {
+    background-color: #369a6f;
+}
+
+/* Error Messages */
+.errorlist {
+    color: var(--error-color);
+    margin-left: 2rem;
+    font-size: 1.2rem;
+}
+.errorlist li::marker {
+    content: '🚨 ';
+}
+
+/* File Upload Section */
+.upload-section {
+    margin-bottom: 20px;
+}
+label {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: whitesmoke;
+}
+.upload-box {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: white;
+    color: black;
+}
+
+/* Results Section */
+.results-section {
+    margin-top: 30px;
+    background-color: var(--box-background);
+    color: whitesmoke;
+    padding: 20px;
+    border-radius: 5px;
+    display: none;
+}
+
+/* Comparison Container */
+.comparison-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+/* File Sections */
+.file-section {
+    flex: 1;
+    padding: 1rem;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: auto;
+    min-width: 500px;
+    max-height: 600px;
+}
+
+/* File Section Headings */
+.file-section h2 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #333;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+/* Preformatted Text */
+pre {
+    color: #333;
+    font-family: monospace;
+    font-size: 1.2rem;
+    white-space: pre-wrap;
+}
+
+/* Analysis Section */
+.analysis-section {
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+    color: #333; 
+}
+
+/* ChatGPT Feedback Section (if applicable) */
+.alert {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    body {
+        font-size: 1.2rem;
+    }
+    nav {
+        font-size: 1.5rem;
+        flex-direction: column;
+    }
+    .comparison-container {
+        flex-direction: column;
+    }
+    .nav-menu {
+        width: 100%;
+        text-align: center;
+        position: relative;
+        top: 0;
+        right: 0;
+    }
+}
+
+
+.card-container {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+  }
+  
+  .card {
+    background-color: #333;
+    color: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    min-width: 200px;
+    flex: 0 0 auto; /* prevents cards from shrinking */
+  }
+  
+
+/* Increase the spacing around sections */
+.analysis-section, .file-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+  }
+  
+  /* Increase font sizes slightly */
+  .analysis-section h3, .file-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .analysis-section p, .file-section pre {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  
+  /* Add a softer background for sections */
+  .file-section {
+    background-color: #f8f9fa;
+    border-radius: 6px;
+  }
+  .analysis-section {
+    background-color: #f8f9fa;
+    border-radius: 6px;
+  }
+  
+/* Ensures the layout aligns correctly */
+.cv-edit-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* CV Editor */
+.editor-container {
+    flex: 2;
+    background: var(--box-background);
+    padding: 1.5rem;
+    border-radius: 6px;
+}
+
+#editor {
+    min-height: 300px;
+    background-color: white;
+    color: black; /* Ensure text is visible */
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+
+/* Analysis Results */
+.analysis-content {
+    background-color: var(--background-light);
+    color: black; /* Make text visible */
+    padding: 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.ai-feedback {
+    flex: 1;
+    background: var(--background-light);
+    color: black; /* Ensure contrast */
+    padding: 1.5rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    max-height: 400px; /* Set a reasonable height */
+}
+
+
+.ai-suggestions {
+    flex: 1; /* Make sure it doesn’t shrink too much */
+    background: var(--background-light);
+    padding: 1.5rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--box-background);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.user-info {
+    font-size: 1.2rem;
+}
+
+.resume-list {
+    margin-top: 20px;
+}
+
+.resume-item {
+    background-color: var(--box-background);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.resume-item p {
+    margin: 5px 0;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    transition: background 0.3s;
+}
+.btn-secondary {
+    background-color: #666;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--link-hover-color);
+}
+.btn-danger {
+    background-color: red;
+    color: white;
+}
+
+body.dark-mode {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.dark-mode .analysis-content {
+    background-color: var(--box-background);
+    color: var(--text-color);
+}
+
+.dark-mode #editor {
+    background-color: var(--box-background);
+    color: var(--text-color);
+}
