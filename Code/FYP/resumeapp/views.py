@@ -39,6 +39,7 @@ API_KEY = os.getenv("API_KEY")
 if not API_KEY:
     raise ValueError("API_KEY not found in environment variables.")
 client = genai.Client(api_key=API_KEY)
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 model="gemini-1.5-flash" # Updated model name
 
 
@@ -296,7 +297,7 @@ def compare_with_gemini(cv_content, job_spec_content):
         # Use Gemini API to generate content
     try:
         response = client.models.generate_content(
-            model="gemini-2.0-flash",
+            model=GEMINI_MODEL,
             contents=prompt
         )
         return response.text
@@ -609,7 +610,7 @@ def generate_cover_letter(request):
         
         try:
             response = client.models.generate_content(
-                model="gemini-2.0-flash",
+                model=GEMINI_MODEL,
                 contents=prompt
             )
             cover_letter = response.text
