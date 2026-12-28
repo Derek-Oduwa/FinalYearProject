@@ -40,6 +40,26 @@ if not API_KEY:
     raise ValueError("API_KEY not found in environment variables.")
 client = genai.Client(api_key=API_KEY)
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.1-flash-lite")
+
+
+def generate_text(prompt):
+    """Call Gemini, retrying briefly on overload and falling back to a second model."""
+    import time
+    last_error = None
+    for model_name in (GEMINI_MODEL, GEMINI_FALLBACK_MODEL):
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(model=model_name, contents=prompt)
+                return response.text
+            except Exception as e:
+                last_error = e
+                msg = str(e)
+                if "503" in msg or "UNAVAILABLE" in msg or "429" in msg:
+                    time.sleep(2 * (attempt + 1))
+                    continue
+                raise
+    raise last_error
 model="gemini-1.5-flash" # Updated model name
 
 
@@ -296,11 +316,7 @@ def compare_with_gemini(cv_content, job_spec_content):
     )
         # Use Gemini API to generate content
     try:
-        response = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt
-        )
-        return response.text
+        return generate_text(prompt)
     except Exception as e:
         logger.error(f"Gemini API Error: {e}")
         return "Sorry, we encountered an issue with AI processing. Please try again later."
@@ -609,11 +625,7 @@ def generate_cover_letter(request):
         """
         
         try:
-            response = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt
-            )
-            cover_letter = response.text
+            cover_letter = generate_text(prompt)
         except Exception as e:
             logger.error(f"Gemini API Error (cover letter): {e}")
             cover_letter = (

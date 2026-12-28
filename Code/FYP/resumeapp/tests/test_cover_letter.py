@@ -50,8 +50,9 @@ class CoverLetterViewTest(TestCase):
         self.assertIn("Acme Ltd", kwargs["contents"])
         self.assertIn("Django", kwargs["contents"])
 
+    @patch("time.sleep")
     @patch("resumeapp.views.client")
-    def test_post_handles_api_error(self, mock_client):
+    def test_post_handles_api_error(self, mock_client, mock_sleep):
         mock_client.models.generate_content.side_effect = Exception("429 RESOURCE_EXHAUSTED")
         self.client.login(username="testuser", password="testpass")
         response = self.client.post(self.url, FORM_DATA)
