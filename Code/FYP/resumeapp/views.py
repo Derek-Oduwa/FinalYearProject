@@ -44,7 +44,8 @@ model="gemini-1.5-flash" # Updated model name
 
 
 # Set path for Tesseract OCR
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+if os.getenv("TESSERACT_CMD"):
+    pytesseract.pytesseract.tesseract_cmd = os.getenv("TESSERACT_CMD")
 
 # Define allowed extensions and MIME types for validation
 ALLOWED_EXTENSIONS = {'.pdf', '.docx', '.txt'}
@@ -614,7 +615,11 @@ def generate_cover_letter(request):
             )
             cover_letter = response.text
         except Exception as e:
-            cover_letter = f"Error generating cover letter: {str(e)}"
+            logger.error(f"Gemini API Error (cover letter): {e}")
+            cover_letter = (
+                "Sorry, we couldn't generate your cover letter right now. "
+                "The AI service may be busy. Please try again in a few minutes."
+            )
         
         return render(request, 'resumeapp/cover_letter_result.html', {
             'cover_letter': cover_letter,

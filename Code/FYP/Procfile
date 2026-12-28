@@ -1,2 +1,1 @@
-web: gunicorn resumeapp.wsgi --log-file -
-release: python -m spacy download en_core_web_sm en_core_web_lg
+web: gunicorn FYP.wsgi --log-file -

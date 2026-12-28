@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Load spaCy NLP model (using the large model for better quality)
-nlp = spacy.load("en_core_web_lg")
+nlp = spacy.load(os.getenv("SPACY_MODEL", "en_core_web_lg"))
 
 logger = logging.getLogger(__name__)
 
@@ -31,7 +31,8 @@ client = genai.Client(api_key=API_KEY)
 
 
 # Set path for Tesseract OCR
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+if os.getenv("TESSERACT_CMD"):
+    pytesseract.pytesseract.tesseract_cmd = os.getenv("TESSERACT_CMD")
 
 # Define allowed extensions and MIME types for validation
 ALLOWED_EXTENSIONS = {'.pdf', '.docx', '.txt'}

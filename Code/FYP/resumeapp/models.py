@@ -1,7 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django import forms
-from bson import ObjectId
+import uuid
 from django.conf import settings
 from .utils import extract_text_from_file
 # Create your models here.
@@ -44,7 +44,7 @@ class UploadedFile(models.Model):
     
     
 def generate_object_id():
-    return str(ObjectId())
+    return uuid.uuid4().hex[:24]
 
 class Resume(models.Model):
     id = models.CharField(primary_key=True, default=generate_object_id, max_length=24)

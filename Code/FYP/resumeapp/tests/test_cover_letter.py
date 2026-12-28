@@ -58,4 +58,6 @@ class CoverLetterViewTest(TestCase):
 
         # Page still renders instead of crashing with a 500
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Error generating cover letter")
+        self.assertContains(response, "couldn&#x27;t generate your cover letter")
+        # Raw API error details must not leak to the user
+        self.assertNotContains(response, "RESOURCE_EXHAUSTED")
