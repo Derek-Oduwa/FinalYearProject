@@ -31,7 +31,7 @@ from django.core.files.base import ContentFile
 load_dotenv()
 
 # Load spaCy NLP model
-nlp = spacy.load("en_core_web_lg")
+nlp = spacy.load(os.getenv("SPACY_MODEL", "en_core_web_lg"))
 
 logger = logging.getLogger(__name__)
 
