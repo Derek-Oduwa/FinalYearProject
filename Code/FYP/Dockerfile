@@ -15,4 +15,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 RUN python manage.py collectstatic --noinput
 
-CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn FYP.wsgi --bind 0.0.0.0:${PORT:-10000} --workers 1 --timeout 120"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn FYP.wsgi --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 2 --timeout 120"]
